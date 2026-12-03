@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Pub/Sub Registration Demo</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Fanout home">
+          <span class="brand-mark" aria-hidden="true">F</span>
+          <span>fanout<span class="brand-dot">.</span></span>
+        </a>
+        <span class="demo-label"><span class="status-dot"></span> LIVE DEMO</span>
+      </header>
+
+      <section class="hero" aria-labelledby="page-title">
+        <div class="eyebrow"><span></span> PUB/SUB ARCHITECTURE</div>
+        <h1 id="page-title">One event.<br><span>Multiple reactions.</span></h1>
+        <p class="intro">Register a user and watch independent services respond to the same event — no direct service-to-service calls.</p>
+
+        <div class="flow" aria-label="Registration event fan-out flow">
+          <div class="flow-node publisher">
+            <span class="node-icon" aria-hidden="true">↗</span>
+            <span><strong>User Service</strong><small>Publisher</small></span>
+          </div>
+          <span class="flow-line" aria-hidden="true"></span>
+          <div class="event-node"><span>EVENT</span><strong>user.registered</strong></div>
+          <span class="flow-branch" aria-hidden="true"><i></i><i></i></span>
+          <div class="subscribers">
+            <div class="flow-node">
+              <span class="node-icon email-icon" aria-hidden="true">✉</span>
+              <span><strong>Email Service</strong><small>Subscriber 01</small></span>
+            </div>
+            <div class="flow-node">
+              <span class="node-icon audit-icon" aria-hidden="true">≋</span>
+              <span><strong>Audit Service</strong><small>Subscriber 02</small></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <section class="card registration-card" aria-labelledby="register-title">
+            <div class="card-heading">
+              <div>
+                <span class="step-label">01 / PUBLISH</span>
+                <h2 id="register-title">Create a user</h2>
+              </div>
+              <span class="card-icon" aria-hidden="true">＋</span>
+            </div>
+            <form id="registration-form">
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" placeholder="e.g. Alex Morgan" maxlength="100" autocomplete="name" required>
+
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" placeholder="alex@example.com" autocomplete="email" required>
+
+              <button id="submit-button" type="submit">
+                <span>Register user</span><span aria-hidden="true">→</span>
+              </button>
+              <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+            </form>
+            <div class="privacy-note"><span aria-hidden="true">⌁</span> Your data stays in this local demo.</div>
+          </section>
+
+          <section class="card event-card" aria-labelledby="event-title">
+            <div class="card-heading">
+              <div>
+                <span class="step-label">02 / FAN-OUT</span>
+                <h2 id="event-title">Event activity</h2>
+              </div>
+              <span class="live-pill"><span class="status-dot"></span> READY</span>
+            </div>
+            <p class="event-description">When registration succeeds, both subscribers receive the same event independently.</p>
+            <div class="subscriber-status">
+              <div class="subscriber-row">
+                <span class="service-icon email-icon" aria-hidden="true">✉</span>
+                <span class="subscriber-copy"><strong>Email Service</strong><small>Welcome email simulation</small></span>
+                <span class="subscriber-indicator" aria-label="Waiting"></span>
+              </div>
+              <div class="subscriber-row">
+                <span class="service-icon audit-icon" aria-hidden="true">≋</span>
+                <span class="subscriber-copy"><strong>Audit Service</strong><small>Signup timestamp log</small></span>
+                <span class="subscriber-indicator" aria-label="Waiting"></span>
+              </div>
+            </div>
+            <div class="event-note"><span aria-hidden="true">↳</span> Both services react without the publisher calling them directly.</div>
+          </section>
+        </div>
+      </section>
+      <footer>BUILT TO SHOW EVENT-DRIVEN DESIGN <span>·</span> IN-MEMORY PUB/SUB</footer>
+    </main>
+  </body>
+</html>
