@@ -1,0 +1,13 @@
+{
+  "name": "pub-sub-architecture",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A user registration demo showing Pub/Sub fan-out with independent subscribers.",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
